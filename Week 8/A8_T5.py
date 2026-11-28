@@ -27,7 +27,6 @@ def inputUserCredential():
 
 def main():
     print("Program starting.")
-    userIndex = -1
     uc.readCredentials()
     while True:
         if uc.currentUser < 0:
@@ -45,6 +44,8 @@ def main():
                 loginLib.register(userInfo[0], userInfo[1])
                 uc.writeCredentials()
                 print("User registration completed!")
+            elif choice != 0:
+                print("Unknown option.")
             else:
                 print("Exiting program.\n")
                 break
@@ -61,6 +62,8 @@ def main():
                     password=input("Insert new password: "))
                 uc.writeCredentials()
                 print("Password changed successfully!")
+            elif choice != 0:
+                print("Unknown option.")
             else:
                 uc.currentUser = -1
                 print("Logging out...")

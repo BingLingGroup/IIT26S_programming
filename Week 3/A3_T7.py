@@ -3,7 +3,7 @@ def common_choices(
     """
     Deal with the common choices.
     """
-    if not choice == 0:
+    if choice != 0:
         print("Unknown option.")
     else:
         print("Exiting...")

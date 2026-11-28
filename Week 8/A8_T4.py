@@ -92,6 +92,8 @@ def main():
         elif choice == 3:
             PWeekday = input("Insert weekday: ")
             print("Amount of timestamps during weekday '{weekday}' is {count}".format(weekday=PWeekday, count=calculateWeekdays(PWeekday=PWeekday, PTimestamps=datetimeList)))
+        elif choice != 0:
+            print("Unknown option.")
         else:
             print("Exiting program.\n")
             break

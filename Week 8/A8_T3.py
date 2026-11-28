@@ -45,6 +45,8 @@ def main():
         elif choice == 4:
             print("Average of values {average}".format(
                 average=round(sum(valuesList)/len(valuesList), 1)))
+        elif choice != 0:
+            print("Unknown option.")
         else:
             print("Exiting program.\n")
             break

@@ -21,7 +21,7 @@ elif choice == 3:
 elif choice == 4:
     print("There are {NameLength} characters in the name \"{Name}\"".format(
         NameLength=len(name), Name=name))
-elif not choice == 0:
+elif choice != 0:
     print("Unknown option.")
 else:
     print("Exiting...")

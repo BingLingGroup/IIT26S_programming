@@ -14,7 +14,7 @@ elif choice == 2:
     Fahrenheit = float(input("Insert the amount of Fahrenheit: "))
     print("{Fahrenheit} °F equals to {Celsius} °C".format(
         Celsius=round((Fahrenheit - 32) / 1.8, 1), Fahrenheit=round(Fahrenheit, 1)))
-elif not choice == 0:
+elif choice != 0:
     print("Unknown option.")
 else:
     print("Exiting...")
