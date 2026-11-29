@@ -9,7 +9,7 @@ choice = int(input("Your choice: "))
 
 if choice == 1:
     print("Welcome {name}!".format(name=name))
-elif not choice == 0:
+elif choice != 0:
     print("Unknown option.")
 else:
     print("Exiting...")
