@@ -1,3 +1,4 @@
+import math
 from svgwrite import Drawing, cm
 from svgwrite.shapes import Rect, Circle, Polygon
 
@@ -62,6 +63,38 @@ class circleInfo(colorInfo):
         return newCircle
 
 
+class hexagonInfo(colorInfo):
+    def __init__(self,
+                 center_x=0,
+                 center_y=0,
+                 apothem=0,
+                 fill="",
+                 stroke="") -> None:
+        colorInfo.__init__(
+            self,
+            fill=fill,
+            stroke=stroke)
+        self.points = []
+        radius = apothem / math.cos(math.radians(30))
+        for i in range(6):
+            angleRadian = math.radians(60 * i)
+            point_x = int(round(center_x + radius * math.cos(angleRadian)))
+            point_y = int(round(center_y + radius * math.sin(angleRadian)))
+            self.points.append((point_x, point_y))
+
+    @classmethod
+    def getFromInput(cls):
+        x = int(input("Middle point X: "))
+        y = int(input("Middle point Y: "))
+        apothem = int(input("Apothem length: "))
+        newHexagon = cls(center_x=x,
+                         center_y=y,
+                         apothem=apothem)
+        newHexagon.fill = input("Insert fill: ")
+        newHexagon.stroke = input("Insert stroke: ")
+        return newHexagon
+
+
 def drawSquare(PDwg: Drawing,
                left: int,
                top: int,
@@ -93,6 +126,18 @@ def drawCircle(PDwg: Drawing,
         r=radius,
         fill=color,
         stroke=stroke))
+    return None
+
+
+def drawHexagon(PDwg: Drawing,
+                hexagon: hexagonInfo) -> None:
+    """
+    See https://svgwrite.readthedocs.io/en/latest/classes/shapes.html#polygon
+    """
+    PDwg.add(Polygon(
+        points=hexagon.points,
+        fill=hexagon.fill,
+        stroke=hexagon.stroke))
     return None
 
 
