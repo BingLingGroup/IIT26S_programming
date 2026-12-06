@@ -17,4 +17,5 @@ A repo used for my programming course. (dev branch)
 - [Python_programming_W7_5](https://github.com/BingLingGroup/Python_programming_W7_5)
 - [Python_programming_W8_5](https://github.com/BingLingGroup/Python_programming_W8_5)
 - [Python_programming_W8_6](https://github.com/BingLingGroup/Python_programming_W8_6)
-
+- [Python_programming_W9_5](https://github.com/BingLingGroup/Python_programming_W9_5)
+- [Python_programming_W9_6](https://github.com/BingLingGroup/Python_programming_W9_6)
