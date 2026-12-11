@@ -1,3 +1,10 @@
+########################################################
+# Task A9_T5
+# Developer Kangyu Jin
+# Date 2026-12-06
+########################################################
+
+
 def checkValue(value):
     if value < 0 or value > 255:
         raise ValueError
