@@ -5,11 +5,10 @@
 ########################################################
 
 
-import os
 import sys
 
 
-HERE = os.path.abspath(os.path.dirname(__file__))
+from dataLib import readDataset
 
 
 def merge(PLeft: list[int], PRight: list[int], PMerge: list[int], PAsc: bool = True) -> None:
@@ -54,17 +53,6 @@ def mergeSort(PValues: list[int], PAsc: bool = True) -> None:
         PValues.clear()
         merge(PLeft=left, PRight=right, PMerge=PValues, PAsc=PAsc)
     return None
-
-
-def readDataset(filename: str, datasetList: list[int]) -> None:
-    newFilename = os.path.join(HERE, filename)
-    with open(newFilename, encoding="utf-8", mode="r") as input_file:
-        lines = input_file.readlines()
-        for line in lines:
-            content = line.strip()
-            if content:
-                datasetList.append(int(content))
-        return None
 
 
 def main():

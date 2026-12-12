@@ -5,11 +5,10 @@
 ########################################################
 
 
-import os
 import sys
 
 
-HERE = os.path.abspath(os.path.dirname(__file__))
+from dataLib import readDataset
 
 
 def bubbleSort(PValues: list[int], PAsc: bool = True) -> None:
@@ -44,17 +43,6 @@ def bubbleSort(PValues: list[int], PAsc: bool = True) -> None:
                 i = i + 1
             limit = limit - 1
     return None
-
-
-def readDataset(filename: str, datasetList: list[int]) -> None:
-    newFilename = os.path.join(HERE, filename)
-    with open(newFilename, encoding="utf-8", mode="r") as input_file:
-        lines = input_file.readlines()
-        for line in lines:
-            content = line.strip()
-            if content:
-                datasetList.append(int(content))
-        return None
 
 
 def main():
