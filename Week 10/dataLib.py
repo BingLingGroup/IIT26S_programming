@@ -11,3 +11,10 @@ def readDataset(filename: str, datasetList: list[int]) -> None:
             if content:
                 datasetList.append(int(content))
         return None
+
+
+def formatDataset(datasetList: list[int], isHorizontal: bool) -> str:
+    if not isHorizontal:
+        return "\n".join(str(x) for x in datasetList)
+    else:
+        return ", ".join(str(x) for x in datasetList)

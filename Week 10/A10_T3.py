@@ -8,7 +8,7 @@
 import sys
 
 
-from dataLib import readDataset
+from dataLib import readDataset, formatDataset
 
 
 def bubbleSort(PValues: list[int], PAsc: bool = True) -> None:
@@ -64,11 +64,11 @@ def main():
     bubbleSort(PValues=AscList)
     print("Ascending '{filename}' -> {result}".format(
         filename=filename,
-        result=", ".join(str(x) for x in AscList)))
+        result=formatDataset(datasetList=AscList, isHorizontal=True)))
     bubbleSort(PValues=DscList, PAsc=False)
     print("Descending '{filename}' -> {result}".format(
         filename=filename,
-        result=", ".join(str(x) for x in DscList)))
+        result=formatDataset(datasetList=DscList, isHorizontal=True)))
     return None
 
 
